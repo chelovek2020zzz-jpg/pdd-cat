@@ -110,6 +110,10 @@
     .nav-icon { font-size: 20px; }
     .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 800; z-index: 150; opacity: 0; pointer-events: none; transition: 0.25s; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; max-width: 90%; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .rooms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .room-btn { background: #fff; border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 14px; padding: 10px; text-align: left; cursor: pointer; }
+    .room-btn:active { transform: translateY(2px); }
+    .dpad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     @keyframes squish { 0%{transform:scale(1)} 35%{transform:scale(1.18,0.84)} 70%{transform:scale(0.94,1.08)} 100%{transform:scale(1)} }
     .squish-anim { animation: squish 0.45s ease; }
     @keyframes breathe { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.035)} }
@@ -154,7 +158,6 @@
       <button class="btn-3d btn-blue" style="margin-top:14px;" onclick="closeOffer()">Понятно</button>
     </div>
   </div>
-
   <div class="topbar">
     <div class="cat-switch">
       <button class="cat-btn active" id="btn-ab" onclick="setCategory('A_B')">A / B</button>
@@ -186,7 +189,7 @@
       <div class="mode-card" onclick="startMode('exam')"><div class="mode-left"><div class="mode-icon bg-blue">🎓</div><div><div class="mode-title">Экзамен ГИБДД</div><div class="mode-sub">20 вопросов • +5 🥫 корма (до 3 раз/день)</div></div></div><div class="mode-tag">+250 XP</div></div>
       
       <div class="section-title">Карточки и мини-игры</div>
-      <div class="mode-card" onclick="openRace()"><div class="mode-left"><div class="mode-icon bg-gold" style="color:#422006;">🏎️</div><div><div class="mode-title">Езда без правил</div><div class="mode-sub">Рофл-аркада: собирай 🪙 и уходи от троллей</div></div></div><div class="mode-tag" style="background:#fef3c7;color:#b45309;">ФАН</div></div>
+      <div class="mode-card" onclick="openRace()"><div class="mode-left"><div class="mode-icon bg-gold" style="color:#422006;">🏎️</div><div><div class="mode-title">Езда без правил</div><div class="mode-sub">Онлайн-трасса: 10 комнат, монеты и редкий 💎</div></div></div><div class="mode-tag" style="background:#fef3c7;color:#b45309;">ОНЛАЙН</div></div>
       <div class="mode-card" onclick="startMode('signs')"><div class="mode-left"><div class="mode-icon bg-orange">🚸</div><div><div class="mode-title">Карточки: Знаки</div><div class="mode-sub">Угадай дорожный знак по картинке</div></div></div><div class="mode-tag">ГОСТ</div></div>
       <div class="mode-card" onclick="startMode('markup')"><div class="mode-left"><div class="mode-icon bg-purple">🛣️</div><div><div class="mode-title">Карточки: Разметка</div><div class="mode-sub">Определи тип разметки на дороге</div></div></div><div class="mode-tag">SVG</div></div>
       <div class="mode-card" onclick="startMode('penalties')"><div class="mode-left"><div class="mode-icon bg-red">🚓</div><div><div class="mode-title">Штрафы КоАП</div><div class="mode-sub">Угадай наказание за нарушение ПДД</div></div></div><div class="mode-tag">Хард</div></div>
@@ -229,7 +232,6 @@
       </div>
       <div id="leaderboard-list"></div>
     </div>
-
     <div class="screen" id="screen-shop">
       <div class="section-title" style="margin-top:4px;">🥫 Лавка корма для толстого кота</div>
       <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.4;">
@@ -280,7 +282,6 @@
       </div>
     </div>
   </div>
-
   <div class="quiz-overlay" id="quiz-overlay">
     <div class="quiz-top"><button class="close-btn" onclick="closeQuiz()">✕</button><div class="prog-bar"><div class="prog-fill" id="quiz-prog"></div></div><div style="font-weight:900;font-size:13px;" id="quiz-counter">1/5</div></div>
     <div class="quiz-body">
@@ -293,17 +294,28 @@
   </div>
 
   <div class="quiz-overlay" id="race-overlay">
-    <div class="quiz-top"><button class="close-btn" onclick="closeRace()">✕</button><div style="font-weight:900;font-size:15px;">🏎️ Езда без правил</div><div style="font-weight:900;font-size:13px;">🪙 <span id="race-coins">0</span> • ⭐ <span id="race-xp">0</span></div></div>
+    <div class="quiz-top"><button class="close-btn" onclick="closeRace()">✕</button><div style="font-weight:900;font-size:15px;" id="race-header-title">🏎️ Езда без правил</div><div style="font-weight:900;font-size:13px;">🪙 <span id="race-coins">0</span> • 💎 <span id="race-gems">0</span></div></div>
     <div class="quiz-body" style="text-align:center;">
-      <div style="background:#fee2e2;border:2px solid #fca5a5;color:#7f1d1d;border-radius:14px;padding:10px;font-size:12px;font-weight:700;margin-bottom:10px;line-height:1.35;">
-        ⚠️ <b>ИГРОВОЙ РЕЖИМ «ЕЗДА БЕЗ ПРАВИЛ»!</b><br>Вымышленная аркада для развлечения. Не повторяйте на реальных дорогах — в жизни соблюдайте ПДД!
+      <div style="background:#fee2e2;border:2px solid #fca5a5;color:#7f1d1d;border-radius:14px;padding:9px;font-size:11.5px;font-weight:700;margin-bottom:10px;line-height:1.35;">
+        ⚠️ <b>ИГРОВОЙ РЕЖИМ «ЕЗДА БЕЗ ПРАВИЛ»!</b> Вымышленная аркада для развлечения. Не повторяйте на реальных дорогах — в жизни соблюдайте ПДД!
       </div>
-      <canvas id="race-canvas" width="300" height="360" style="background:#1e293b;border-radius:18px;border:3px solid #cbd5e1;display:block;margin:0 auto;touch-action:none;"></canvas>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
-        <button class="btn-3d btn-blue" onclick="moveCar(-1)">⬅️ Влево</button>
-        <button class="btn-3d btn-blue" onclick="moveCar(1)">Вправо ➡️</button>
+      <div id="race-lobby">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-weight:900;font-size:14px;">Выбери онлайн-трассу (до 10 авто):</span>
+          <button style="border:none;background:#e2e8f0;padding:5px 10px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;" onclick="loadRaceRooms()">🔄</button>
+        </div>
+        <div class="rooms-grid" id="rooms-list"><p style="font-size:12px;color:var(--muted);">Загрузка комнат...</p></div>
       </div>
-      <button class="btn-3d btn-gold" id="race-start-btn" style="margin-top:10px;" onclick="startRace()">🚀 Погнали!</button>
+      <div id="race-arena" style="display:none;">
+        <canvas id="race-canvas" width="300" height="360" style="background:#1e293b;border-radius:18px;border:3px solid #cbd5e1;display:block;margin:0 auto;touch-action:none;"></canvas>
+        <div class="dpad-grid">
+          <button class="btn-3d btn-blue" onclick="moveCar(-1, 0)">⬅️</button>
+          <button class="btn-3d btn-green" onclick="moveCar(0, -28)">⬆️ Газ</button>
+          <button class="btn-3d btn-gold" onclick="moveCar(0, 28)">⬇️ Тормоз</button>
+          <button class="btn-3d btn-blue" onclick="moveCar(1, 0)">➡️</button>
+        </div>
+        <button class="btn-3d btn-mute" style="margin-top:10px;" onclick="leaveRaceRoom()">🏁 Забрать лут и выйти из комнаты</button>
+      </div>
     </div>
   </div>
 
@@ -490,7 +502,6 @@
       if (w < 18) return 'Батон-инспектор';
       return 'Абсолютный Чонкер 👑';
     }
-
     function renderCatSVG(size = 160, moodOverride = null) {
       const extraFat = Math.min(32, (state.catWeight - 4.5) * 2.1);
       const bodyRx = 32 + extraFat;
@@ -504,6 +515,7 @@
       const mouth = angry ? `<path d="M 43 48 Q 50 42 57 48" fill="none" stroke="#7f1d1d" stroke-width="2.2"/>` : `<path d="M 44 45 Q 50 50 50 44 Q 50 50 56 45" fill="none" stroke="#1e293b" stroke-width="2"/>`;
       return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="overflow:visible;"><ellipse cx="50" cy="94" rx="${bodyRx * 0.85}" ry="6" fill="rgba(15,23,42,0.12)"/><g class="${angry ? 'cat-angry-shake' : 'cat-breathe'}"><path class="cat-tail" d="M ${50 + bodyRx * 0.65} 78 Q 95 66 89 48" fill="none" stroke="#ea580c" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="${bodyRx}" ry="25" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="50" cy="70" rx="${bodyRx * 0.6}" ry="17" fill="#fed7aa"/><polygon points="26,34 30,14 44,26" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/><polygon points="74,34 70,14 56,26" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="50" cy="38" rx="${25 + extraFat * 0.35}" ry="20" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/>${eyes}${brows}<polygon points="47,41 53,41 50,44.5" fill="#f43f5e"/>${mouth}</g></svg>`;
     }
+
     function updateUI() {
       document.getElementById('hearts-val').textContent = `${state.hearts}/${state.maxHearts}`;
       document.getElementById('xp-val').textContent = state.xp;
@@ -558,7 +570,6 @@
         showToast('😴 Барсик заткнулся и уснул на 3 дня! Вес заморожен.');
       }
     }
-
     let lastPhraseIdx = -1;
     function petCat() {
       if (isCatSleeping()) {
@@ -736,74 +747,190 @@
 
     function closeQuiz() { document.getElementById('quiz-overlay').classList.remove('active'); }
     function buyViaYooMoney(item, price) { showToast(`🛒 Набор за ${price} ₽: оплата через ЮKassa скоро откроется! А пока корм можно добыть в Экзамене ГИБДД.`); }
-
     const rCanvas = document.getElementById('race-canvas');
     const rCtx = rCanvas.getContext('2d');
-    let race = { running: false, lane: 1, items: [], coins: 0, xp: 0, frame: 0 };
+    let race = { ws: null, room: 0, myLane: 2, myY: 285, players: [], items: [], booms: [], stripeY: 0, animId: null };
 
-    function openRace() { document.getElementById('race-overlay').classList.add('active'); }
-    function closeRace() { race.running = false; document.getElementById('race-overlay').classList.remove('active'); }
-    function moveCar(dir) { if (race.running) race.lane = Math.max(0, Math.min(2, race.lane + dir)); }
-
-    let touchX = 0;
-    rCanvas.addEventListener('touchstart', e => { if (e.touches) touchX = e.touches[0].clientX; });
-    rCanvas.addEventListener('touchend', e => { if (e.changedTouches) { const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 25) moveCar(dx > 0 ? 1 : -1); } });
-
-    function startRace() {
-      if (race.running) return;
-      race = { running: true, lane: 1, items: [], coins: 0, xp: 0, frame: 0 };
-      document.getElementById('race-coins').textContent = '0';
-      document.getElementById('race-xp').textContent = '0';
-      document.getElementById('race-start-btn').textContent = '🔥 Заезд идёт...';
-      loopRace();
+    async function openRace() {
+      document.getElementById('race-overlay').classList.add('active');
+      document.getElementById('race-lobby').style.display = 'block';
+      document.getElementById('race-arena').style.display = 'none';
+      document.getElementById('race-header-title').textContent = '🏎️ Езда без правил';
+      await loadRaceRooms();
     }
 
-    function loopRace() {
-      if (!race.running) return;
-      race.frame++;
-      if (race.frame % 26 === 0) {
-        race.items.push({ lane: Math.floor(Math.random() * 3), y: -30, type: Math.random() < 0.55 ? 'troll' : 'coin' });
-      }
-      rCtx.clearRect(0, 0, 300, 360);
-      rCtx.strokeStyle = '#64748b';
-      rCtx.setLineDash([14, 14]);
-      [100, 200].forEach(x => { rCtx.beginPath(); rCtx.moveTo(x, 0); rCtx.lineTo(x, 360); rCtx.stroke(); });
-      rCtx.setLineDash([]);
-      rCtx.font = '34px sans-serif';
-      rCtx.textAlign = 'center';
-      rCtx.fillText('🏎️', race.lane * 100 + 50, 330);
-
-      for (let i = race.items.length - 1; i >= 0; i--) {
-        const it = race.items[i];
-        it.y += 5 + Math.min(4, Math.floor(race.frame / 280));
-        rCtx.fillText(it.type === 'troll' ? '🚜' : '🪙', it.lane * 100 + 50, it.y);
-        if (it.lane === race.lane && it.y > 290 && it.y < 345) {
-          if (it.type === 'coin') {
-            race.coins = Math.min(50, race.coins + 2);
-            race.xp = Math.min(100, race.xp + 5);
-            document.getElementById('race-coins').textContent = race.coins;
-            document.getElementById('race-xp').textContent = race.xp;
-            race.items.splice(i, 1);
-          } else {
-            finishRace();
-            return;
-          }
-        } else if (it.y > 390) {
-          race.items.splice(i, 1);
+    async function loadRaceRooms() {
+      const box = document.getElementById('rooms-list');
+      try {
+        const res = await fetch(`${API_BASE}/api/race/rooms`);
+        const data = await res.json();
+        if (data && data.rooms) {
+          box.innerHTML = data.rooms.map(r => {
+            const full = r.count >= r.max;
+            return `<div class="room-btn" style="opacity:${full ? 0.55 : 1}" onclick="${full ? "showToast('Комната заполнена (10/10)!')" : `joinRaceRoom(${r.id})`}">
+              <div style="font-weight:900;font-size:13.5px;">🛣️ Трасса #${r.id}</div>
+              <div style="font-size:11.5px;color:${full ? '#ef4444' : '#16a34a'};font-weight:800;margin-top:3px;">${r.count}/${r.max} авто ${full ? '• Полно' : '• Свободно'}</div>
+            </div>`;
+          }).join('');
         }
+      } catch {
+        box.innerHTML = '<p style="font-size:12px;color:var(--red);">Ошибка загрузки комнат</p>';
       }
-      requestAnimationFrame(loopRace);
     }
 
-    async function finishRace() {
-      race.running = false;
-      document.getElementById('race-start-btn').textContent = '🚀 Погнали ещё!';
-      if (race.coins > 0 || race.xp > 0) {
-        await apiCall('/api/action', { action: 'arcade_result', coins: race.coins, xp: race.xp });
-        showToast(`💥 Авария с троллем! Забрали добычу: +${race.coins} 🪙 и +${race.xp} XP`);
-      } else {
-        showToast('💥 Влетел в тролля на старте! Попробуй ещё раз.');
+    function joinRaceRoom(roomId) {
+      if (!IS_TELEGRAM) return;
+      leaveRaceRoom(true);
+      race.room = roomId;
+      race.myLane = Math.floor(Math.random() * 5);
+      race.myY = 285;
+      race.players = [];
+      race.items = [];
+      race.booms = [];
+      document.getElementById('race-lobby').style.display = 'none';
+      document.getElementById('race-arena').style.display = 'block';
+      document.getElementById('race-header-title').textContent = `🏎️ Трасса #${roomId}`;
+      document.getElementById('race-coins').textContent = '0';
+      document.getElementById('race-gems').textContent = '0';
+
+      const wsUrl = API_BASE.replace(/^http/, 'ws') + `/api/race/ws?room=${roomId}&initData=${encodeURIComponent(INIT_DATA)}`;
+      const ws = new WebSocket(wsUrl);
+      race.ws = ws;
+
+      ws.onopen = () => sendMyPos();
+      ws.onmessage = evt => {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.type === 'state') {
+            race.players = msg.players || [];
+            race.items = msg.items || [];
+            const me = race.players.find(p => p.uid === state.user_id);
+            if (me) {
+              document.getElementById('race-coins').textContent = me.coins;
+              document.getElementById('race-gems').textContent = me.gems;
+            }
+          } else if (msg.type === 'boom') {
+            race.booms.push({ x: msg.x, y: msg.y, ttl: 22 });
+          } else if (msg.type === 'exploded') {
+            showToast(`💥 Тебя взорвал ${msg.by}! Добыча сохранена: +${msg.coins} 🪙 и +${msg.gems} 💎`);
+            leaveRaceRoom();
+            syncFromServer();
+          }
+        } catch {}
+      };
+      ws.onclose = () => {
+        if (race.ws === ws) {
+          race.ws = null;
+          cancelAnimationFrame(race.animId);
+        }
+      };
+      renderRaceLoop();
+    }
+
+    function sendMyPos() {
+      if (race.ws && race.ws.readyState === WebSocket.OPEN) {
+        race.ws.send(JSON.stringify({ type: 'move', lane: race.myLane, y: race.myY }));
       }
+    }
+
+    function moveCar(dLane, dY) {
+      if (!race.ws) return;
+      race.myLane = Math.max(0, Math.min(4, race.myLane + dLane));
+      race.myY = Math.max(115, Math.min(325, race.myY + dY));
+      sendMyPos();
+    }
+
+    let tStartX = 0, tStartY = 0;
+    rCanvas.addEventListener('touchstart', e => { if (e.touches[0]) { tStartX = e.touches[0].clientX; tStartY = e.touches[0].clientY; } });
+    rCanvas.addEventListener('touchend', e => {
+      if (!e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - tStartX;
+      const dy = e.changedTouches[0].clientY - tStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 22) moveCar(dx > 0 ? 1 : -1, 0);
+      else if (Math.abs(dy) > 22) moveCar(0, dy > 0 ? 28 : -28);
+    });
+
+    function drawSportCar(cx, cy, color, nick, isMe) {
+      rCtx.save();
+      rCtx.translate(cx, cy);
+      const grad = rCtx.createLinearGradient(0, -22, 0, -52);
+      grad.addColorStop(0, 'rgba(254, 240, 138, 0.45)');
+      grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      rCtx.fillStyle = grad;
+      rCtx.beginPath(); rCtx.moveTo(-11, -22); rCtx.lineTo(-18, -52); rCtx.lineTo(18, -52); rCtx.lineTo(11, -22); rCtx.fill();
+      rCtx.fillStyle = '#0f172a';
+      [[-16, -15], [12, -15], [-16, 8], [12, 8]].forEach(([wx, wy]) => rCtx.fillRect(wx, wy, 4, 10));
+      rCtx.fillStyle = color;
+      rCtx.strokeStyle = isMe ? '#ffffff' : '#0f172a';
+      rCtx.lineWidth = isMe ? 2.2 : 1.5;
+      rCtx.beginPath(); rCtx.roundRect(-13, -22, 26, 44, 7); rCtx.fill(); rCtx.stroke();
+      rCtx.fillStyle = '#0f172a';
+      rCtx.beginPath(); rCtx.roundRect(-10, -11, 20, 10, 3); rCtx.fill();
+      rCtx.beginPath(); rCtx.roundRect(-9, 8, 18, 6, 2); rCtx.fill();
+      rCtx.fillStyle = '#1e293b';
+      rCtx.fillRect(-13, 19, 26, 3);
+      rCtx.font = 'bold 10px sans-serif';
+      rCtx.textAlign = 'center';
+      rCtx.fillStyle = isMe ? '#fde047' : '#ffffff';
+      rCtx.fillText(nick, 0, -27);
+      rCtx.restore();
+    }
+
+    function renderRaceLoop() {
+      if (!race.ws) return;
+      race.stripeY = (race.stripeY + 6) % 32;
+      rCtx.clearRect(0, 0, 300, 360);
+      rCtx.strokeStyle = '#475569';
+      rCtx.lineWidth = 2;
+      rCtx.setLineDash([16, 16]);
+      rCtx.lineDashOffset = -race.stripeY;
+      [60, 120, 180, 240].forEach(x => { rCtx.beginPath(); rCtx.moveTo(x, 0); rCtx.lineTo(x, 360); rCtx.stroke(); });
+      rCtx.setLineDash([]);
+
+      for (const it of race.items) {
+        const ix = it.lane * 60 + 30;
+        rCtx.font = it.type === 'gem' ? '26px sans-serif' : '22px sans-serif';
+        rCtx.textAlign = 'center';
+        rCtx.fillText(it.type === 'gem' ? '💎' : '🪙', ix, it.y);
+      }
+
+      for (const p of race.players) {
+        const isMe = p.uid === state.user_id;
+        const px = (isMe ? race.myLane : p.lane) * 60 + 30;
+        const py = isMe ? race.myY : p.y;
+        drawSportCar(px, py, p.color || '#3b82f6', p.nick || 'Курсант', isMe);
+      }
+
+      for (let i = race.booms.length - 1; i >= 0; i--) {
+        const b = race.booms[i];
+        rCtx.font = '38px sans-serif';
+        rCtx.textAlign = 'center';
+        rCtx.fillText('💥', b.x, b.y);
+        b.ttl--;
+        if (b.ttl <= 0) race.booms.splice(i, 1);
+      }
+      race.animId = requestAnimationFrame(renderRaceLoop);
+    }
+
+    function leaveRaceRoom(silent = false) {
+      if (race.ws) {
+        const old = race.ws;
+        race.ws = null;
+        try { old.close(); } catch {}
+      }
+      cancelAnimationFrame(race.animId);
+      if (!silent) {
+        document.getElementById('race-arena').style.display = 'none';
+        document.getElementById('race-lobby').style.display = 'block';
+        document.getElementById('race-header-title').textContent = '🏎️ Езда без правил';
+        loadRaceRooms();
+        syncFromServer();
+      }
+    }
+
+    function closeRace() {
+      leaveRaceRoom(true);
+      document.getElementById('race-overlay').classList.remove('active');
     }
 
     updateUI();
