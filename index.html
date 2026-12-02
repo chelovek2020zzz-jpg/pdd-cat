@@ -68,13 +68,24 @@
     .tabs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .tab-pill { padding: 10px; border-radius: 14px; border: 2px solid var(--border); background: var(--card); font-weight: 800; font-size: 13px; color: var(--muted); cursor: pointer; }
     .tab-pill.active { border-color: var(--blue); color: var(--blue); background: #f0f9ff; }
-    .leader-row { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
-    .leader-left { display: flex; align-items: center; gap: 10px; font-weight: 800; }
-    .rank-num { width: 26px; text-align: center; font-weight: 900; color: var(--muted); }
-    .shop-card { background: var(--card); border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 18px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .leader-row { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 11px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .leader-left { display: flex; align-items: center; gap: 9px; font-weight: 800; min-width: 0; flex: 1; }
+    .rank-num { width: 26px; text-align: center; font-weight: 900; color: var(--muted); flex-shrink: 0; }
+    .dots-btn { background: #f1f5f9; border: 1.5px solid var(--border); border-radius: 10px; width: 30px; height: 30px; font-weight: 900; font-size: 16px; color: var(--text); cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .dots-btn:active { background: #e2e8f0; }
+    .glow_blue { color: #0284c7; text-shadow: 0 0 8px rgba(56,189,248,0.85); }
+    .glow_green { color: #16a34a; text-shadow: 0 0 8px rgba(74,222,128,0.85); }
+    .glow_gold { color: #d97706; text-shadow: 0 0 9px rgba(250,204,21,0.9); }
+    .glow_purple { color: #9333ea; text-shadow: 0 0 9px rgba(192,132,252,0.9); }
+    .glow_red { color: #dc2626; text-shadow: 0 0 9px rgba(248,113,113,0.9); }
+    @keyframes rainbowText { 0%{color:#ef4444;text-shadow:0 0 8px #fca5a5} 25%{color:#eab308;text-shadow:0 0 8px #fde047} 50%{color:#22c55e;text-shadow:0 0 8px #86efac} 75%{color:#3b82f6;text-shadow:0 0 8px #93c5fd} 100%{color:#a855f7;text-shadow:0 0 8px #d8b4fe} }
+    .glow_rainbow { animation: rainbowText 2.5s linear infinite; font-weight: 900; }
+    .shop-card { background: var(--card); border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 18px; padding: 13px; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .shop-card.hot-deal { border-color: var(--orange); background: #fffbeb; }
     .shop-card.mega-deal { border-color: var(--purple); background: #faf5ff; }
-    .price-btn { background: var(--green); color: #fff; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 900; font-size: 14px; box-shadow: 0 3px 0 var(--green-dark); cursor: pointer; flex-shrink: 0; }
+    .price-btn { background: var(--green); color: #fff; border: none; border-radius: 12px; padding: 9px 12px; font-weight: 900; font-size: 13px; box-shadow: 0 3px 0 var(--green-dark); cursor: pointer; flex-shrink: 0; }
+    .price-btn.equipped { background: #334155; box-shadow: 0 3px 0 #0f172a; }
+    .price-btn.owned { background: var(--blue); box-shadow: 0 3px 0 var(--blue-dark); }
     .profile-card { background: #fff; border: 2px solid var(--border); border-bottom-width: 5px; border-radius: 22px; padding: 16px; margin-bottom: 12px; }
     .profile-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .input-nick { width: 100%; border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; font-size: 15px; font-weight: 700; color: var(--text); outline: none; margin-bottom: 10px; background: #f8fafc; user-select: text; }
@@ -101,14 +112,14 @@
     .feedback-sheet.show { transform: translateY(0); }
     .feedback-sheet.ok { background: #dcfce7; border-color: #86efac; }
     .feedback-sheet.bad { background: #fee2e2; border-color: #fca5a5; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-overlay.active { display: flex; }
-    .modal-card { background: #fff; border-radius: 22px; padding: 20px; max-width: 420px; width: 100%; max-height: 82vh; overflow-y: auto; }
+    .modal-card { background: #fff; border-radius: 22px; padding: 20px; max-width: 420px; width: 100%; max-height: 85vh; overflow-y: auto; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 2px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px 10px; z-index: 30; }
     .nav-item { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
     .nav-item.active { color: var(--blue); }
     .nav-icon { font-size: 20px; }
-    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 800; z-index: 150; opacity: 0; pointer-events: none; transition: 0.25s; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; max-width: 90%; }
+    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 800; z-index: 250; opacity: 0; pointer-events: none; transition: 0.25s; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; max-width: 90%; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .rooms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .room-btn { background: #fff; border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 14px; padding: 10px; text-align: left; cursor: pointer; }
@@ -142,6 +153,24 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="player-modal" onclick="if(event.target===this)closePlayerModal()">
+    <div class="modal-card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:12px;font-weight:900;color:var(--muted);">КАРТОЧКА ИГРОКА</span>
+        <button class="close-btn" onclick="closePlayerModal()">✕</button>
+      </div>
+      <div id="pm-nick" style="font-size:20px;font-weight:900;margin-bottom:4px;">Курсант</div>
+      <div id="pm-tier" style="display:inline-block;background:#fef3c7;color:#b45309;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:14px;margin-bottom:10px;">Стройный курсант</div>
+      <div id="pm-cat-svg" style="height:145px;display:flex;align-items:center;justify-content:center;margin:4px 0;"></div>
+      <div class="stat-grid-2" style="margin-top:10px;">
+        <div class="metric-box"><div class="metric-val" id="pm-xp">0 XP</div><div class="metric-lbl">Опыт</div></div>
+        <div class="metric-box"><div class="metric-val" id="pm-weight">4.5 кг</div><div class="metric-lbl">Масса кота</div></div>
+        <div class="metric-box"><div class="metric-val" id="pm-cat-skin" style="font-size:12.5px;">Обычный</div><div class="metric-lbl">Скин кота</div></div>
+        <div class="metric-box"><div class="metric-val" id="pm-car-skin" style="font-size:12.5px;">Сток</div><div class="metric-lbl">Спорткар</div></div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="offer-modal" onclick="if(event.target===this)closeOffer()">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -151,9 +180,8 @@
       <div style="font-size:12.5px;color:#334155;line-height:1.55;">
         <p style="margin-bottom:8px;"><b>1. Общие положения:</b> Сервис «Сдам ПДД» предоставляет бесплатный интерактивный тренажёр по Правилам дорожного движения РФ и игрового персонажа «Барсик».</p>
         <p style="margin-bottom:8px;"><b>2. Бесплатный функционал:</b> Все билеты ПДД, экзамен, дорожные знаки, разметка и штрафы КоАП доступны бесплатно.</p>
-        <p style="margin-bottom:8px;"><b>3. Цифровой товар (Корм):</b> Наборы виртуального корма являются расходуемыми цифровыми игровыми ценностями, которые активируются автоматически на аккаунте пользователя сразу после оплаты.</p>
-        <p style="margin-bottom:8px;"><b>4. Оказание услуги:</b> Услуга считается оказанной в полном объёме в момент зачисления виртуального корма на игровой баланс. В случае технического сбоя обратитесь в поддержку.</p>
-        <p><b>5. Служба поддержки:</b> sdampdd.support@gmail.com</p>
+        <p style="margin-bottom:8px;"><b>3. Цифровой товар:</b> Наборы виртуального корма являются расходуемыми цифровыми игровыми ценностями, которые активируются автоматически на аккаунте пользователя сразу после оплаты.</p>
+        <p><b>4. Служба поддержки:</b> sdampdd.support@gmail.com</p>
       </div>
       <button class="btn-3d btn-blue" style="margin-top:14px;" onclick="closeOffer()">Понятно</button>
     </div>
@@ -233,19 +261,46 @@
       <div id="leaderboard-list"></div>
     </div>
     <div class="screen" id="screen-shop">
-      <div class="section-title" style="margin-top:4px;">🥫 Лавка корма для толстого кота</div>
-      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.4;">
-        Весь тренажёр ПДД бесплатен! Корм можно добывать в Экзамене ГИБДД или купить здесь для прокачки Барсика.
-      </p>
-      <div class="shop-card"><div><div class="mode-title">Набор «Перекус» • 10 пакетиков</div><div class="mode-sub">+1.0 кг к весу и 10 круток дропа</div></div><button class="price-btn" onclick="buyViaYooMoney('food_10', 50)">50 ₽</button></div>
-      <div class="shop-card hot-deal"><div><div class="mode-title">🔥 Мешок «Чонкер» • 50 пакетиков</div><div class="mode-sub">Выгода 20%! +5.0 кг и 50 круток</div></div><button class="price-btn" style="background:var(--orange);box-shadow:0 3px 0 var(--orange-dark);" onclick="buyViaYooMoney('food_50', 200)">200 ₽</button></div>
-      <div class="shop-card mega-deal"><div><div class="mode-title">💎 Фура с М-5 • 250 пакетиков</div><div class="mode-sub">Выгода 36%! +25.0 кг и 250 круток</div></div><button class="price-btn" style="background:var(--purple);box-shadow:0 3px 0 var(--purple-dark);" onclick="buyViaYooMoney('food_250', 800)">800 ₽</button></div>
-      <div style="text-align:center;margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.45;">
-        Нажимая кнопку оплаты, вы принимаете <span style="text-decoration:underline;cursor:pointer;color:var(--blue);" onclick="showOffer()">Условия использования</span>.<br>
-        Поддержка по оплате: <b>sdampdd.support@gmail.com</b>
+      <div class="section-title" style="margin-top:4px;">🎁 Ежедневный сундук и обмен</div>
+      <div class="shop-card hot-deal">
+        <div>
+          <div class="mode-title">🎁 Ежедневный подарок</div>
+          <div class="mode-sub">40% ⭐1000 XP • 30% 🥫+1 • 20% 🪙500 • 10% 💎10</div>
+        </div>
+        <button class="price-btn" id="daily-chest-btn" style="background:var(--orange);box-shadow:0 3px 0 var(--orange-dark);" onclick="openDailyChest()">Открыть</button>
+      </div>
+      <div class="shop-card">
+        <div>
+          <div class="mode-title">💱 Обмен валюты</div>
+          <div class="mode-sub">Обменять 1 редкий гем на 100 монет</div>
+        </div>
+        <button class="price-btn owned" onclick="exchangeGem()">1 💎 → 100 🪙</button>
+      </div>
+      <div class="shop-card">
+        <div>
+          <div class="mode-title">❤️ Аптечка курсанта</div>
+          <div class="mode-sub">Восстановить +10 жизней для билетов</div>
+        </div>
+        <button class="price-btn" onclick="buyHearts()">1 000 🪙</button>
+      </div>
+
+      <div class="section-title">🐈 Скины на Барсика</div>
+      <div id="shop-cat-skins"></div>
+
+      <div class="section-title">🏎️ Скины на спорткар</div>
+      <div id="shop-car-skins"></div>
+
+      <div class="section-title">✨ Свечение ника (в топе и на трассе)</div>
+      <div id="shop-nick-glows"></div>
+
+      <div class="section-title" style="color:var(--muted);margin-top:20px;">🥫 Наборы корма за рубли (Скоро)</div>
+      <div class="shop-card" style="opacity:0.65;"><div><div class="mode-title">Набор «Перекус» • 10 пакетиков</div><div class="mode-sub">+1.0 кг к весу и 10 круток дропа</div></div><button class="price-btn" onclick="buyViaYooMoney('food_10', 50)">50 ₽</button></div>
+      <div class="shop-card" style="opacity:0.65;"><div><div class="mode-title">🔥 Мешок «Чонкер» • 50 пакетиков</div><div class="mode-sub">Выгода 20%! +5.0 кг и 50 круток</div></div><button class="price-btn" style="background:var(--orange);box-shadow:0 3px 0 var(--orange-dark);" onclick="buyViaYooMoney('food_50', 200)">200 ₽</button></div>
+      <div class="shop-card" style="opacity:0.65;"><div><div class="mode-title">💎 Фура с М-5 • 250 пакетиков</div><div class="mode-sub">Выгода 36%! +25.0 кг и 250 круток</div></div><button class="price-btn" style="background:var(--purple);box-shadow:0 3px 0 var(--purple-dark);" onclick="buyViaYooMoney('food_250', 800)">800 ₽</button></div>
+      <div style="text-align:center;margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.45;">
+        <span style="text-decoration:underline;cursor:pointer;color:var(--blue);" onclick="showOffer()">Условия использования</span> • Поддержка: <b>sdampdd.support@gmail.com</b>
       </div>
     </div>
-
     <div class="screen" id="screen-profile">
       <div class="profile-card">
         <div class="profile-header">
@@ -276,7 +331,7 @@
         <div style="font-size:15px;font-weight:900;margin-bottom:10px;">📑 Документы и помощь</div>
         <button class="btn-3d" style="background:#f1f5f9;color:#0f172a;box-shadow:0 3px 0 #cbd5e1;margin-bottom:9px;" onclick="showOffer()">📜 Условия использования (Оферта)</button>
         <div style="font-size:12px;color:var(--muted);text-align:center;line-height:1.45;">
-          Служба поддержки и возвраты:<br>
+          Служба поддержки:<br>
           <b style="color:var(--text);">sdampdd.support@gmail.com</b>
         </div>
       </div>
@@ -335,6 +390,7 @@
     const IS_TELEGRAM = Boolean(INIT_DATA && TG_USER && TG_USER.id);
 
     if (!IS_TELEGRAM) {
+      document.body.innerHTML = document.getElementById('lock-screen').outerHTML;
       document.getElementById('lock-screen').classList.add('active');
     }
 
@@ -360,6 +416,21 @@
       const dedup = norm.replace(/(.)\1+/g, "$1");
       return BAD_ROOTS.some(r => norm.includes(r) || dedup.includes(r));
     }
+
+    const SHOP_ITEMS = [
+      { id: "cat_cap",     slot: "cat",  cur: "coins", price: 500,   icon: "🧢", name: "Кепка дальнобойщика", desc: "Стильная кепка с трассы М-5" },
+      { id: "cat_vest",    slot: "cat",  cur: "coins", price: 2000,  icon: "🦺", name: "Жилет инспектора",    desc: "Светоотражающий жилет ДПС" },
+      { id: "cat_crown",   slot: "cat",  cur: "coins", price: 10000, icon: "👑", name: "Корона трассы М-5",   desc: "Легендарная золотая корона" },
+      { id: "car_turbo",   slot: "car",  cur: "coins", price: 500,   icon: "💠", name: "Турбо-неон",          desc: "Голубая неоновая подсветка дна" },
+      { id: "car_police",  slot: "car",  cur: "coins", price: 2000,  icon: "🚓", name: "Перехватчик ДПС",     desc: "Кузов ДПС с мигалками на крыше" },
+      { id: "car_gold",    slot: "car",  cur: "coins", price: 10000, icon: "🏎️", name: "Золотой гиперкар",    desc: "Слиток золота на 5 полосах" },
+      { id: "glow_blue",   slot: "glow", cur: "coins", price: 1000,  icon: "🔵", name: "Неоновый синий",      desc: "Синее свечение ника в топе" },
+      { id: "glow_green",  slot: "glow", cur: "coins", price: 1000,  icon: "🟢", name: "Кислотный зелёный",   desc: "Зелёное свечение ника в топе" },
+      { id: "glow_gold",   slot: "glow", cur: "coins", price: 1000,  icon: "🟡", name: "Золотое сияние",      desc: "Золотое свечение ника в топе" },
+      { id: "glow_purple", slot: "glow", cur: "coins", price: 1000,  icon: "🟣", name: "Ультрафиолет",        desc: "Фиолетовое свечение ника" },
+      { id: "glow_red",    slot: "glow", cur: "coins", price: 1000,  icon: "🔴", name: "Красный форсаж",      desc: "Красное свечение ника в топе" },
+      { id: "glow_rainbow",slot: "glow", cur: "gems",  price: 500,   icon: "🌈", name: "Радужный перелив",    desc: "Эксклюзивный анимированный ник" }
+    ];
 
     const BARSIK_PHRASES = [
       "Мяу! На 412-м км трассы М-5 за такое лишают прав на полгода!",
@@ -413,6 +484,11 @@
       coins: 0,
       gems: 0,
       sleepUntil: '',
+      lastChest: '',
+      ownedItems: [],
+      catSkin: 'default',
+      carSkin: 'default',
+      nickGlow: '',
       food: 2,
       catWeight: 4.5,
       streak: 1,
@@ -437,20 +513,17 @@
         state.coins = Number(data.user.coins ?? state.coins);
         state.gems = Number(data.user.gems ?? state.gems);
         state.sleepUntil = data.user.sleep_until || '';
+        state.lastChest = data.user.last_chest || '';
+        try { state.ownedItems = JSON.parse(data.user.owned_items || '[]'); } catch { state.ownedItems = []; }
+        state.catSkin = data.user.cat_skin || 'default';
+        state.carSkin = data.user.car_skin || 'default';
+        state.nickGlow = data.user.nick_glow || '';
         state.food = Number(data.user.food ?? state.food);
         state.catWeight = Number(data.user.cat_weight ?? state.catWeight);
         state.streak = Number(data.user.streak || 1);
       }
-      if (Array.isArray(data.topXp)) {
-        state.serverTopXp = data.topXp.map(u => ({ nick: u.nickname || 'Курсант', xp: u.xp }));
-      } else if (data.leaderboards?.top_xp) {
-        state.serverTopXp = data.leaderboards.top_xp;
-      }
-      if (Array.isArray(data.topCat)) {
-        state.serverTopWeight = data.topCat.map(c => ({ nick: c.nickname || 'Курсант', weight: c.cat_weight }));
-      } else if (data.leaderboards?.top_weight) {
-        state.serverTopWeight = data.leaderboards.top_weight;
-      }
+      if (Array.isArray(data.topXp)) state.serverTopXp = data.topXp;
+      if (Array.isArray(data.topCat)) state.serverTopWeight = data.topCat;
       updateUI();
     }
 
@@ -459,10 +532,7 @@
       try {
         const res = await fetch(`${API_BASE}${endpoint}`, {
           method: payload ? 'POST' : 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Telegram-Init-Data': INIT_DATA
-          },
+          headers: { 'Content-Type': 'application/json', 'X-Telegram-Init-Data': INIT_DATA },
           body: payload ? JSON.stringify(payload) : null
         });
         const data = await res.json().catch(() => null);
@@ -473,7 +543,7 @@
           showToast(data?.error ? `⚠️ ${data.error}` : `❌ Ошибка сервера: ${res.status}`);
           return data;
         }
-      } catch (e) {
+      } catch {
         showToast('❌ Нет связи с облаком');
       }
       return null;
@@ -502,18 +572,86 @@
       if (w < 18) return 'Батон-инспектор';
       return 'Абсолютный Чонкер 👑';
     }
-    function renderCatSVG(size = 160, moodOverride = null) {
-      const extraFat = Math.min(32, (state.catWeight - 4.5) * 2.1);
+
+    function getSkinOverlaySVG(skin, bodyRx) {
+      if (skin === 'cat_cap') {
+        return `<ellipse cx="50" cy="20" rx="17" ry="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.8"/><rect x="44" y="19" width="22" height="4" rx="2" fill="#2563eb"/>`;
+      }
+      if (skin === 'cat_vest') {
+        return `<path d="M ${50 - bodyRx * 0.55} 52 L ${50 + bodyRx * 0.55} 52 L ${50 + bodyRx * 0.72} 80 L ${50 - bodyRx * 0.72} 80 Z" fill="#a3e635" opacity="0.88"/><line x1="${50 - bodyRx * 0.65}" y1="66" x2="${50 + bodyRx * 0.65}" y2="66" stroke="#f8fafc" stroke-width="3.5"/>`;
+      }
+      if (skin === 'cat_crown') {
+        return `<polygon points="36,21 40,9 45,17 50,7 55,17 60,9 64,21" fill="#facc15" stroke="#b45309" stroke-width="1.8"/>`;
+      }
+      return '';
+    }
+
+    function renderCatSVG(size = 160, moodOverride = null, customWeight = null, customSkin = null) {
+      const w = customWeight !== null ? customWeight : state.catWeight;
+      const skin = customSkin !== null ? customSkin : state.catSkin;
+      const extraFat = Math.min(32, (w - 4.5) * 2.1);
       const bodyRx = 32 + extraFat;
-      if (isCatSleeping() && !moodOverride) {
+      if (customWeight === null && isCatSleeping() && !moodOverride) {
         return `<svg width="${size}" height="${size}" viewBox="0 0 120 100" style="overflow:visible;"><ellipse cx="55" cy="91" rx="46" ry="7" fill="rgba(15,23,42,0.12)"/><g class="cat-breathe"><ellipse cx="54" cy="72" rx="${Math.min(42, 30 + extraFat * 0.5)}" ry="18" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="54" cy="70" rx="${Math.min(28, 20 + extraFat * 0.35)}" ry="11" fill="#fed7aa"/><circle cx="24" cy="72" r="17" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/><polygon points="10,60 8,46 21,55" fill="#f97316" stroke="#9a3412" stroke-width="2"/><polygon points="27,55 37,45 38,60" fill="#f97316" stroke="#9a3412" stroke-width="2"/><path d="M 15 70 Q 19 74 23 70" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M 26 70 Q 30 74 34 70" fill="none" stroke="#1e293b" stroke-width="2"/></g><text x="14" y="42" font-size="11" font-weight="900" fill="#16a34a" class="zzz">Zzz</text></svg>`;
       }
-      const angry = moodOverride === 'angry' || (!moodOverride && state.isAngry);
+      const angry = moodOverride === 'angry';
       const happy = moodOverride === 'happy';
       const brows = angry ? `<line x1="33" y1="29" x2="45" y2="34" stroke="#7f1d1d" stroke-width="3"/><line x1="67" y1="29" x2="55" y2="34" stroke="#7f1d1d" stroke-width="3"/>` : '';
       const eyes = happy ? `<path d="M 35 37 Q 40 31 45 37" fill="none" stroke="#0f172a" stroke-width="2.6"/><path d="M 55 37 Q 60 31 65 37" fill="none" stroke="#0f172a" stroke-width="2.6"/>` : `<circle cx="40" cy="36" r="3.6" fill="#0f172a"/><circle cx="60" cy="36" r="3.6" fill="#0f172a"/>`;
       const mouth = angry ? `<path d="M 43 48 Q 50 42 57 48" fill="none" stroke="#7f1d1d" stroke-width="2.2"/>` : `<path d="M 44 45 Q 50 50 50 44 Q 50 50 56 45" fill="none" stroke="#1e293b" stroke-width="2"/>`;
-      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="overflow:visible;"><ellipse cx="50" cy="94" rx="${bodyRx * 0.85}" ry="6" fill="rgba(15,23,42,0.12)"/><g class="${angry ? 'cat-angry-shake' : 'cat-breathe'}"><path class="cat-tail" d="M ${50 + bodyRx * 0.65} 78 Q 95 66 89 48" fill="none" stroke="#ea580c" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="${bodyRx}" ry="25" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="50" cy="70" rx="${bodyRx * 0.6}" ry="17" fill="#fed7aa"/><polygon points="26,34 30,14 44,26" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/><polygon points="74,34 70,14 56,26" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="50" cy="38" rx="${25 + extraFat * 0.35}" ry="20" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/>${eyes}${brows}<polygon points="47,41 53,41 50,44.5" fill="#f43f5e"/>${mouth}</g></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="overflow:visible;"><ellipse cx="50" cy="94" rx="${bodyRx * 0.85}" ry="6" fill="rgba(15,23,42,0.12)"/><g class="${angry ? 'cat-angry-shake' : 'cat-breathe'}"><path class="cat-tail" d="M ${50 + bodyRx * 0.65} 78 Q 95 66 89 48" fill="none" stroke="#ea580c" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="${bodyRx}" ry="25" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="50" cy="70" rx="${bodyRx * 0.6}" ry="17" fill="#fed7aa"/><polygon points="26,34 30,14 44,26" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/><polygon points="74,34 70,14 56,26" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="50" cy="38" rx="${25 + extraFat * 0.35}" ry="20" fill="#fb923c" stroke="#9a3412" stroke-width="2.2"/>${getSkinOverlaySVG(skin, bodyRx)}${eyes}${brows}<polygon points="47,41 53,41 50,44.5" fill="#f43f5e"/>${mouth}</g></svg>`;
+    }
+    function renderShop() {
+      const today = new Date().toISOString().slice(0, 10);
+      const chestBtn = document.getElementById('daily-chest-btn');
+      if (chestBtn) {
+        const claimed = state.lastChest === today;
+        chestBtn.textContent = claimed ? 'Забрано ✓' : 'Открыть';
+        chestBtn.className = claimed ? 'price-btn equipped' : 'price-btn';
+      }
+      const renderGroup = (slot, containerId) => {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        const equippedId = slot === 'cat' ? state.catSkin : slot === 'car' ? state.carSkin : state.nickGlow;
+        box.innerHTML = SHOP_ITEMS.filter(it => it.slot === slot).map(it => {
+          const owned = state.ownedItems.includes(it.id);
+          const isEq = equippedId === it.id;
+          let btnHtml = '';
+          if (isEq) {
+            btnHtml = `<button class="price-btn equipped" onclick="equipItem('${slot}', '${slot === 'glow' ? '' : 'default'}')">Снять</button>`;
+          } else if (owned) {
+            btnHtml = `<button class="price-btn owned" onclick="equipItem('${slot}', '${it.id}')">Надеть</button>`;
+          } else {
+            const label = it.cur === 'gems' ? `${it.price} 💎` : `${it.price} 🪙`;
+            btnHtml = `<button class="price-btn" onclick="buyShopItem('${it.id}')">${label}</button>`;
+          }
+          return `<div class="shop-card"><div><div class="mode-title">${it.icon} ${it.name}</div><div class="mode-sub">${it.desc}</div></div>${btnHtml}</div>`;
+        }).join('');
+      };
+      renderGroup('cat', 'shop-cat-skins');
+      renderGroup('car', 'shop-car-skins');
+      renderGroup('glow', 'shop-nick-glows');
+    }
+
+    async function openDailyChest() {
+      const data = await apiCall('/api/action', { action: 'daily_chest' });
+      if (data && data.ok) showToast(`🎁 Ежедневный подарок: ${data.drop_msg}`);
+    }
+    async function exchangeGem() {
+      const data = await apiCall('/api/action', { action: 'exchange_gem' });
+      if (data && data.ok) showToast(`💱 ${data.drop_msg}`);
+    }
+    async function buyHearts() {
+      const data = await apiCall('/api/action', { action: 'buy_hearts' });
+      if (data && data.ok) showToast(`❤️ ${data.drop_msg}`);
+    }
+    async function buyShopItem(itemId) {
+      const data = await apiCall('/api/action', { action: 'buy_item', item_id: itemId });
+      if (data && data.ok) showToast(`🛍️ ${data.drop_msg}`);
+    }
+    async function equipItem(slot, itemId) {
+      const data = await apiCall('/api/action', { action: 'equip_item', slot, item_id: itemId });
+      if (data && data.ok) showToast('✅ Внешний вид обновлён!');
     }
 
     function updateUI() {
@@ -528,7 +666,9 @@
       document.getElementById('cat-tier-badge').textContent = isCatSleeping() ? `Спит до ${state.sleepUntil.slice(0,16).replace('T',' ')} 💤` : `Титул: ${getCatTier(state.catWeight)}`;
       document.getElementById('cat-title-mini').textContent = `Барсик (${state.nickname}) • ${state.catWeight.toFixed(1)} кг`;
 
-      document.getElementById('prof-nick-display').textContent = state.nickname;
+      const profNick = document.getElementById('prof-nick-display');
+      profNick.textContent = state.nickname;
+      profNick.className = state.nickGlow || '';
       document.getElementById('prof-uid-display').textContent = state.user_id || '—';
       document.getElementById('prof-xp').textContent = `${state.xp} XP`;
       document.getElementById('prof-weight').textContent = `${state.catWeight.toFixed(1)} кг`;
@@ -538,6 +678,7 @@
       document.getElementById('mini-cat-svg').innerHTML = renderCatSVG(82);
       document.getElementById('big-cat-stage').innerHTML = renderCatSVG(168);
       renderLeaderboard();
+      renderShop();
       saveLocal();
     }
 
@@ -552,7 +693,7 @@
     }
 
     async function feedCat() {
-      if (state.food <= 0) { showToast('🥫 Корм закончился! Сдай Экзамен ГИБДД или загляни в Лавку.'); switchTab('shop'); return; }
+      if (state.food <= 0) { showToast('🥫 Корм закончился! Сдай Экзамен ГИБДД или открой ежедневный сундук.'); switchTab('shop'); return; }
       const stage = document.getElementById('big-cat-stage');
       stage.classList.remove('squish-anim'); void stage.offsetWidth; stage.classList.add('squish-anim');
       const data = await apiCall('/api/action', { action: 'feed_cat' });
@@ -566,9 +707,7 @@
     async function sleepCat() {
       if (state.gems < 25) { showToast('💎 Нужно 25 гемов! Выбивай их при кормёжке Барсика.'); return; }
       const data = await apiCall('/api/action', { action: 'sleep_cat' });
-      if (data && data.ok) {
-        showToast('😴 Барсик заткнулся и уснул на 3 дня! Вес заморожен.');
-      }
+      if (data && data.ok) showToast('😴 Барсик заткнулся и уснул на 3 дня! Вес заморожен.');
     }
     let lastPhraseIdx = -1;
     function petCat() {
@@ -602,7 +741,7 @@
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       document.getElementById(`screen-${tab}`).classList.add('active');
       document.getElementById(`nav-${tab}`).classList.add('active');
-      if (tab === 'top' || tab === 'profile') apiCall('/api/state');
+      if (tab === 'top' || tab === 'profile' || tab === 'shop') apiCall('/api/state');
     }
 
     function switchTopTab(type) {
@@ -614,14 +753,47 @@
 
     function renderLeaderboard() {
       const box = document.getElementById('leaderboard-list');
-      if (state.topTab === 'xp') {
-        const list = state.serverTopXp.length ? state.serverTopXp : [{ nick: state.nickname, xp: state.xp }];
-        box.innerHTML = list.map((u, i) => `<div class="leader-row"><div class="leader-left"><span class="rank-num">#${i + 1}</span><span>${u.nick}</span></div><div style="font-weight:900;color:#d97706;">${u.xp} XP</div></div>`).join('');
-      } else {
-        const list = state.serverTopWeight.length ? state.serverTopWeight : [{ nick: state.nickname, weight: state.catWeight }];
-        box.innerHTML = list.map((c, i) => `<div class="leader-row"><div class="leader-left"><span class="rank-num">#${i + 1}</span><div><div>Кот игрока ${c.nick}</div><div style="font-size:11px;color:var(--muted);">${getCatTier(c.weight)}</div></div></div><div style="font-weight:900;color:#ea580c;">${Number(c.weight).toFixed(1)} кг</div></div>`).join('');
-      }
+      const list = state.topTab === 'xp'
+        ? (state.serverTopXp.length ? state.serverTopXp : [{ nickname: state.nickname, xp: state.xp, cat_weight: state.catWeight, nick_glow: state.nickGlow, cat_skin: state.catSkin, car_skin: state.carSkin }])
+        : (state.serverTopWeight.length ? state.serverTopWeight : [{ nickname: state.nickname, xp: state.xp, cat_weight: state.catWeight, nick_glow: state.nickGlow, cat_skin: state.catSkin, car_skin: state.carSkin }]);
+
+      box.innerHTML = list.map((u, i) => {
+        const nick = u.nickname || u.nick || 'Курсант';
+        const glowCls = u.nick_glow || '';
+        const rightVal = state.topTab === 'xp'
+          ? `<div style="font-weight:900;color:#d97706;">${u.xp} XP</div>`
+          : `<div style="font-weight:900;color:#ea580c;">${Number(u.cat_weight ?? u.weight ?? 4.5).toFixed(1)} кг</div>`;
+        const sub = state.topTab === 'fat' ? `<div style="font-size:11px;color:var(--muted);">${getCatTier(Number(u.cat_weight ?? u.weight ?? 4.5))}</div>` : '';
+        return `<div class="leader-row">
+          <div class="leader-left">
+            <span class="rank-num">#${i + 1}</span>
+            <div style="min-width:0;"><div class="${glowCls}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${nick}</div>${sub}</div>
+          </div>
+          ${rightVal}
+          <button class="dots-btn" onclick="openPlayerModal(${i})">⋮</button>
+        </div>`;
+      }).join('');
     }
+
+    function openPlayerModal(idx) {
+      const list = state.topTab === 'xp' ? state.serverTopXp : state.serverTopWeight;
+      const u = list[idx] || { nickname: state.nickname, xp: state.xp, cat_weight: state.catWeight, nick_glow: state.nickGlow, cat_skin: state.catSkin, car_skin: state.carSkin };
+      const w = Number(u.cat_weight ?? u.weight ?? 4.5);
+      const nickEl = document.getElementById('pm-nick');
+      nickEl.textContent = u.nickname || u.nick || 'Курсант';
+      nickEl.className = u.nick_glow || '';
+      document.getElementById('pm-tier').textContent = getCatTier(w);
+      document.getElementById('pm-xp').textContent = `${u.xp || 0} XP`;
+      document.getElementById('pm-weight').textContent = `${w.toFixed(1)} кг`;
+      const catItem = SHOP_ITEMS.find(x => x.id === u.cat_skin);
+      const carItem = SHOP_ITEMS.find(x => x.id === u.car_skin);
+      document.getElementById('pm-cat-skin').textContent = catItem ? `${catItem.icon} ${catItem.name}` : '🐈 Обычный';
+      document.getElementById('pm-car-skin').textContent = carItem ? `${carItem.icon} ${carItem.name}` : '🚗 Сток';
+      document.getElementById('pm-cat-svg').innerHTML = renderCatSVG(140, 'neutral', w, u.cat_skin || 'default');
+      document.getElementById('player-modal').classList.add('active');
+    }
+
+    function closePlayerModal() { document.getElementById('player-modal').classList.remove('active'); }
 
     const fallbackQuestions = [{ question: 'Разрешено ли водителю выполнить разворот на пешеходном переходе?', image: '', answers: [{ answer_text: 'Разрешено при отсутствии пешеходов', is_correct: false }, { answer_text: 'Запрещено', is_correct: true }], answer_tip: 'Пункт 8.11 ПДД РФ запрещает разворот на пешеходных переходах.' }];
     let quiz = { mode: '', questions: [], idx: 0, score: 0, errors: 0 };
@@ -662,11 +834,11 @@
             });
           }
         }
-      } catch (e) {}
+      } catch {}
       return fallbackQuestions;
     }
     async function startMode(mode) {
-      if (state.hearts <= 0) { showToast('💔 Закончились жизни! Покорми Барсика, чтобы выбить ❤️'); switchTab('cat'); return; }
+      if (state.hearts <= 0) { showToast('💔 Закончились жизни! Покорми Барсика или купи аптечку в Лавке.'); switchTab('shop'); return; }
       quiz = { mode, questions: [], idx: 0, score: 0, errors: 0 };
       document.getElementById('quiz-overlay').classList.add('active');
       document.getElementById('q-text').textContent = 'Загружаем билеты...';
@@ -746,7 +918,7 @@
     }
 
     function closeQuiz() { document.getElementById('quiz-overlay').classList.remove('active'); }
-    function buyViaYooMoney(item, price) { showToast(`🛒 Набор за ${price} ₽: оплата через ЮKassa скоро откроется! А пока корм можно добыть в Экзамене ГИБДД.`); }
+    function buyViaYooMoney(item, price) { showToast(`🛒 Набор за ${price} ₽: оплата через ЮKassa скоро откроется!`); }
     const rCanvas = document.getElementById('race-canvas');
     const rCtx = rCanvas.getContext('2d');
     let race = { ws: null, room: 0, myLane: 2, myY: 285, players: [], items: [], booms: [], stripeY: 0, animId: null };
@@ -762,7 +934,7 @@
     async function loadRaceRooms() {
       const box = document.getElementById('rooms-list');
       try {
-        const res = await fetch(`${API_BASE}/api/race/rooms`);
+        const res = await fetch(`${API_BASE}/api/race/rooms`, { headers: { 'X-Telegram-Init-Data': INIT_DATA } });
         const data = await res.json();
         if (data && data.rooms) {
           box.innerHTML = data.rooms.map(r => {
@@ -818,12 +990,7 @@
           }
         } catch {}
       };
-      ws.onclose = () => {
-        if (race.ws === ws) {
-          race.ws = null;
-          cancelAnimationFrame(race.animId);
-        }
-      };
+      ws.onclose = () => { if (race.ws === ws) { race.ws = null; cancelAnimationFrame(race.animId); } };
       renderRaceLoop();
     }
 
@@ -849,29 +1016,47 @@
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 22) moveCar(dx > 0 ? 1 : -1, 0);
       else if (Math.abs(dy) > 22) moveCar(0, dy > 0 ? 28 : -28);
     });
-
-    function drawSportCar(cx, cy, color, nick, isMe) {
+    function drawSportCar(cx, cy, baseColor, nick, isMe, skin, glow) {
       rCtx.save();
       rCtx.translate(cx, cy);
+      if (skin === 'car_turbo') {
+        rCtx.shadowColor = '#38bdf8'; rCtx.shadowBlur = 14;
+      }
       const grad = rCtx.createLinearGradient(0, -22, 0, -52);
       grad.addColorStop(0, 'rgba(254, 240, 138, 0.45)');
       grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
       rCtx.fillStyle = grad;
       rCtx.beginPath(); rCtx.moveTo(-11, -22); rCtx.lineTo(-18, -52); rCtx.lineTo(18, -52); rCtx.lineTo(11, -22); rCtx.fill();
+
       rCtx.fillStyle = '#0f172a';
       [[-16, -15], [12, -15], [-16, 8], [12, 8]].forEach(([wx, wy]) => rCtx.fillRect(wx, wy, 4, 10));
-      rCtx.fillStyle = color;
+
+      let bodyColor = baseColor;
+      if (skin === 'car_police') bodyColor = '#f8fafc';
+      if (skin === 'car_gold') bodyColor = '#facc15';
+
+      rCtx.fillStyle = bodyColor;
       rCtx.strokeStyle = isMe ? '#ffffff' : '#0f172a';
       rCtx.lineWidth = isMe ? 2.2 : 1.5;
       rCtx.beginPath(); rCtx.roundRect(-13, -22, 26, 44, 7); rCtx.fill(); rCtx.stroke();
+      rCtx.shadowBlur = 0;
+
+      if (skin === 'car_police') {
+        rCtx.fillStyle = '#2563eb'; rCtx.fillRect(-11, -4, 22, 6);
+        rCtx.fillStyle = (Date.now() % 400 < 200) ? '#ef4444' : '#3b82f6';
+        rCtx.fillRect(-7, -2, 6, 3);
+        rCtx.fillStyle = (Date.now() % 400 < 200) ? '#3b82f6' : '#ef4444';
+        rCtx.fillRect(1, -2, 6, 3);
+      }
       rCtx.fillStyle = '#0f172a';
       rCtx.beginPath(); rCtx.roundRect(-10, -11, 20, 10, 3); rCtx.fill();
       rCtx.beginPath(); rCtx.roundRect(-9, 8, 18, 6, 2); rCtx.fill();
-      rCtx.fillStyle = '#1e293b';
-      rCtx.fillRect(-13, 19, 26, 3);
+      rCtx.fillStyle = '#1e293b'; rCtx.fillRect(-13, 19, 26, 3);
+
       rCtx.font = 'bold 10px sans-serif';
       rCtx.textAlign = 'center';
-      rCtx.fillStyle = isMe ? '#fde047' : '#ffffff';
+      const glowMap = { glow_blue: '#38bdf8', glow_green: '#4ade80', glow_gold: '#facc15', glow_purple: '#c084fc', glow_red: '#f87171', glow_rainbow: '#f472b6' };
+      rCtx.fillStyle = glowMap[glow] || (isMe ? '#fde047' : '#ffffff');
       rCtx.fillText(nick, 0, -27);
       rCtx.restore();
     }
@@ -880,10 +1065,7 @@
       if (!race.ws) return;
       race.stripeY = (race.stripeY + 6) % 32;
       rCtx.clearRect(0, 0, 300, 360);
-      rCtx.strokeStyle = '#475569';
-      rCtx.lineWidth = 2;
-      rCtx.setLineDash([16, 16]);
-      rCtx.lineDashOffset = -race.stripeY;
+      rCtx.strokeStyle = '#475569'; rCtx.lineWidth = 2; rCtx.setLineDash([16, 16]); rCtx.lineDashOffset = -race.stripeY;
       [60, 120, 180, 240].forEach(x => { rCtx.beginPath(); rCtx.moveTo(x, 0); rCtx.lineTo(x, 360); rCtx.stroke(); });
       rCtx.setLineDash([]);
 
@@ -893,31 +1075,22 @@
         rCtx.textAlign = 'center';
         rCtx.fillText(it.type === 'gem' ? '💎' : '🪙', ix, it.y);
       }
-
       for (const p of race.players) {
         const isMe = p.uid === state.user_id;
         const px = (isMe ? race.myLane : p.lane) * 60 + 30;
         const py = isMe ? race.myY : p.y;
-        drawSportCar(px, py, p.color || '#3b82f6', p.nick || 'Курсант', isMe);
+        drawSportCar(px, py, p.color || '#3b82f6', p.nick || 'Курсант', isMe, isMe ? state.carSkin : (p.skin || 'default'), isMe ? state.nickGlow : (p.glow || ''));
       }
-
       for (let i = race.booms.length - 1; i >= 0; i--) {
         const b = race.booms[i];
-        rCtx.font = '38px sans-serif';
-        rCtx.textAlign = 'center';
-        rCtx.fillText('💥', b.x, b.y);
-        b.ttl--;
-        if (b.ttl <= 0) race.booms.splice(i, 1);
+        rCtx.font = '38px sans-serif'; rCtx.textAlign = 'center'; rCtx.fillText('💥', b.x, b.y);
+        b.ttl--; if (b.ttl <= 0) race.booms.splice(i, 1);
       }
       race.animId = requestAnimationFrame(renderRaceLoop);
     }
 
     function leaveRaceRoom(silent = false) {
-      if (race.ws) {
-        const old = race.ws;
-        race.ws = null;
-        try { old.close(); } catch {}
-      }
+      if (race.ws) { const old = race.ws; race.ws = null; try { old.close(); } catch {} }
       cancelAnimationFrame(race.animId);
       if (!silent) {
         document.getElementById('race-arena').style.display = 'none';
