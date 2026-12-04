@@ -180,7 +180,7 @@
       <div style="font-size:12.5px;color:#334155;line-height:1.55;">
         <p style="margin-bottom:8px;"><b>1. Общие положения:</b> Сервис «Сдам ПДД» предоставляет бесплатный интерактивный тренажёр по Правилам дорожного движения РФ и игрового персонажа «Барсик».</p>
         <p style="margin-bottom:8px;"><b>2. Бесплатный функционал:</b> Все билеты ПДД, экзамен, дорожные знаки, разметка и штрафы КоАП доступны бесплатно.</p>
-        <p style="margin-bottom:8px;"><b>3. Цифровой товар:</b> Наборы виртуального корма являются расходуемыми цифровыми игровыми ценностями, которые активируются автоматически на аккаунте пользователя сразу после оплаты.</p>
+        <p style="margin-bottom:8px;"><b>3. Бесплатность и поддержка проекта:</b> Приложение «Сдам ПДД» является полностью бесплатным, без рекламы и обязательных платежей. Поддержать автора можно добровольным безвозмездным пожертвованием (донатом) через внешний сервис DonationAlerts.</p>
         <p><b>4. Служба поддержки:</b> sdampdd.support@gmail.com</p>
       </div>
       <button class="btn-3d btn-blue" style="margin-top:14px;" onclick="closeOffer()">Понятно</button>
@@ -214,7 +214,7 @@
 
       <div class="section-title">Экзамен и билеты (<span id="cat-label">Категория A/B</span>)</div>
       <div class="mode-card" onclick="startMode('lesson')"><div class="mode-left"><div class="mode-icon bg-green">🎯</div><div><div class="mode-title">Быстрый урок</div><div class="mode-sub">5 вопросов • +5 🪙 за ответ и +10 🪙 за урок</div></div></div><div class="mode-tag">+50 XP</div></div>
-      <div class="mode-card" onclick="startMode('exam')"><div class="mode-left"><div class="mode-icon bg-blue">🎓</div><div><div class="mode-title">Экзамен ГИБДД</div><div class="mode-sub">20 вопросов • +5 🥫 корма (до 3 раз/день)</div></div></div><div class="mode-tag">+250 XP</div></div>
+      <div class="mode-card" onclick="startMode('exam')"><div class="mode-left"><div class="mode-icon bg-blue">🎓</div><div><div class="mode-title">Экзамен ГИБДД</div><div class="mode-sub">20 вопросов (макс. 2 ошибки) • +5 🥫 корма (до 3 раз/день)</div></div></div><div class="mode-tag">+250 XP</div></div>
       
       <div class="section-title">Карточки и мини-игры</div>
       <div class="mode-card" onclick="openRace()"><div class="mode-left"><div class="mode-icon bg-gold" style="color:#422006;">🏎️</div><div><div class="mode-title">Езда без правил</div><div class="mode-sub">Онлайн-трасса: 10 комнат, монеты и редкий 💎</div></div></div><div class="mode-tag" style="background:#fef3c7;color:#b45309;">ОНЛАЙН</div></div>
@@ -281,7 +281,7 @@
           <div class="mode-title">❤️ Аптечка курсанта</div>
           <div class="mode-sub">Восстановить +10 жизней для билетов</div>
         </div>
-        <button class="price-btn" onclick="buyHearts()">1 000 🪙</button>
+        <button class="price-btn" onclick="buyHearts()">500 🪙</button>
       </div>
 
       <div class="section-title">🐈 Скины на Барсика</div>
@@ -293,10 +293,14 @@
       <div class="section-title">✨ Свечение ника (в топе и на трассе)</div>
       <div id="shop-nick-glows"></div>
 
-      <div class="section-title" style="color:var(--muted);margin-top:20px;">🥫 Наборы корма за рубли (Скоро)</div>
-      <div class="shop-card" style="opacity:0.65;"><div><div class="mode-title">Набор «Перекус» • 10 пакетиков</div><div class="mode-sub">+1.0 кг к весу и 10 круток дропа</div></div><button class="price-btn" onclick="buyViaYooMoney('food_10', 50)">50 ₽</button></div>
-      <div class="shop-card" style="opacity:0.65;"><div><div class="mode-title">🔥 Мешок «Чонкер» • 50 пакетиков</div><div class="mode-sub">Выгода 20%! +5.0 кг и 50 круток</div></div><button class="price-btn" style="background:var(--orange);box-shadow:0 3px 0 var(--orange-dark);" onclick="buyViaYooMoney('food_50', 200)">200 ₽</button></div>
-      <div class="shop-card" style="opacity:0.65;"><div><div class="mode-title">💎 Фура с М-5 • 250 пакетиков</div><div class="mode-sub">Выгода 36%! +25.0 кг и 250 круток</div></div><button class="price-btn" style="background:var(--purple);box-shadow:0 3px 0 var(--purple-dark);" onclick="buyViaYooMoney('food_250', 800)">800 ₽</button></div>
+      <div class="section-title" style="margin-top:20px;">💚 Поддержка проекта</div>
+      <div class="shop-card hot-deal">
+        <div>
+          <div class="mode-title">☕ Поддержать автора</div>
+          <div class="mode-sub">Проект 100% бесплатный и без рекламы. Донат через браузер</div>
+        </div>
+        <button class="price-btn" style="background:var(--orange);box-shadow:0 3px 0 var(--orange-dark);" onclick="openDonateBrowser()">Донат ↗</button>
+      </div>
       <div style="text-align:center;margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.45;">
         <span style="text-decoration:underline;cursor:pointer;color:var(--blue);" onclick="showOffer()">Условия использования</span> • Поддержка: <b>sdampdd.support@gmail.com</b>
       </div>
@@ -395,6 +399,7 @@
     }
 
     const API_BASE = "https://ancient-resonance-2f94.chelovek2020zzz.workers.dev";
+    const DONATE_URL = "https://www.donationalerts.com/r/chelovek210";
     const urlParams = new URLSearchParams(window.location.search);
 
     const BAD_ROOTS = [
@@ -565,6 +570,10 @@
 
     function showOffer() { document.getElementById('offer-modal').classList.add('active'); }
     function closeOffer() { document.getElementById('offer-modal').classList.remove('active'); }
+    function openDonateBrowser() {
+      if (tg?.openLink) tg.openLink(DONATE_URL);
+      else window.open(DONATE_URL, '_blank');
+    }
     function getCatTier(w) {
       if (w < 6) return 'Стройный курсант';
       if (w < 9) return 'Упитанный водитель';
@@ -918,7 +927,6 @@
     }
 
     function closeQuiz() { document.getElementById('quiz-overlay').classList.remove('active'); }
-    function buyViaYooMoney(item, price) { showToast(`🛒 Набор за ${price} ₽: оплата через ЮKassa скоро откроется!`); }
     const rCanvas = document.getElementById('race-canvas');
     const rCtx = rCanvas.getContext('2d');
     let race = { ws: null, room: 0, myLane: 2, myY: 285, players: [], items: [], booms: [], stripeY: 0, animId: null };
@@ -1055,9 +1063,16 @@
 
       rCtx.font = 'bold 10px sans-serif';
       rCtx.textAlign = 'center';
-      const glowMap = { glow_blue: '#38bdf8', glow_green: '#4ade80', glow_gold: '#facc15', glow_purple: '#c084fc', glow_red: '#f87171', glow_rainbow: '#f472b6' };
-      rCtx.fillStyle = glowMap[glow] || (isMe ? '#fde047' : '#ffffff');
+      const glowMap = { glow_blue: '#38bdf8', glow_green: '#4ade80', glow_gold: '#facc15', glow_purple: '#c084fc', glow_red: '#f87171' };
+      let nickColor = glowMap[glow] || (isMe ? '#fde047' : '#ffffff');
+      if (glow === 'glow_rainbow') {
+        const rb = ['#ef4444', '#eab308', '#22c55e', '#38bdf8', '#c084fc'];
+        nickColor = rb[Math.floor(Date.now() / 220) % rb.length];
+      }
+      if (glow) { rCtx.shadowColor = nickColor; rCtx.shadowBlur = 8; }
+      rCtx.fillStyle = nickColor;
       rCtx.fillText(nick, 0, -27);
+      rCtx.shadowBlur = 0;
       rCtx.restore();
     }
 
